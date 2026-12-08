@@ -135,6 +135,7 @@ begin
 end;
 $$;
 
+drop function public.register_open_device(text, text, text, text);
 create or replace function public.register_open_device(
   p_app_code text,
   p_device_uuid text,
@@ -242,6 +243,7 @@ begin
 end;
 $$;
 
+drop function public.activate_private_license(text, text, text, text, text);
 create or replace function public.activate_private_license(
   p_app_code text,
   p_license_key_hash text,

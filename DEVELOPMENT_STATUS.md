@@ -12,8 +12,9 @@ using Kotlin and Flutter.
 - Java 17 and a cached Gradle 8.9 wrapper are available.
 - Node.js 26.14.0, npm 11.21.3, and Deno are installed. On this Windows setup,
   npm builds use `npm.cmd` with `C:\Program Files\nodejs` prepended to `PATH`.
-- Supabase CLI 3.5.0 runs through `npx`; it is not yet authenticated. Docker
-  and `psql` are unavailable, so pgTAP has not run.
+- Supabase CLI 3.5.0 runs through `npx`; Docker is now running and local
+  migrations plus pgTAP pass. The CLI access token is still not visible in this
+  workspace, so the known remote project has not been linked or changed.
 - GitHub CLI is authenticated with repository and workflow scopes.
 - Supabase project creation and GitHub publishing were explicitly authorized.
 - No service-role key, database password, or signing secret is stored here.
@@ -119,6 +120,8 @@ using Kotlin and Flutter.
   26.14.0, npm 11.21.3, and GitHub CLI authentication were confirmed. The
   Supabase project and public GitHub repository were subsequently created with
   user authorization. GitHub Pages workflow run `48022042446` completed
-  successfully and the published dashboard loaded. Supabase CLI is available
-  through `npx` but still needs a user-managed access token; Docker-backed
-  pgTAP and backend live tests remain pending.
+  successfully and the published dashboard loaded. Docker is now running,
+  both SQL migrations apply successfully in the local Supabase stack, and the
+  pgTAP security contract suite passes all 20 tests. Supabase CLI is available
+  through `npx` but still needs a user-managed access token to be visible in
+  this workspace; remote linking and backend live tests remain pending.
