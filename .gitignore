@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 supabase/.env
+supabase/.temp/
 
 # JavaScript
 node_modules/
