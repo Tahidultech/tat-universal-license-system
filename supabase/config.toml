@@ -1,0 +1,52 @@
+# Link this local project to a real Supabase project before deployment.
+
+[api]
+enabled = true
+schemas = ["public", "storage", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+major_version = 15
+
+[functions.check-app]
+verify_jwt = false
+
+[functions.create-device-challenge]
+verify_jwt = false
+
+[functions.verify-license]
+verify_jwt = false
+
+[functions.register-open-device]
+verify_jwt = false
+
+[functions.submit-license-request]
+verify_jwt = false
+
+[functions.check-request-status]
+verify_jwt = false
+
+[functions.activate-private-license]
+verify_jwt = false
+
+[functions.admin-manage-license]
+verify_jwt = false
+
+[functions.admin-manage-app]
+verify_jwt = false
+
+[functions.admin-manage-request]
+verify_jwt = false
+
+[functions.admin-reset-device-binding]
+verify_jwt = false
+
+[functions.admin-dashboard-stats]
+verify_jwt = false
+
+[functions.admin-license-logs]
+verify_jwt = false
+
+[functions.admin-manage-profile]
+verify_jwt = false
