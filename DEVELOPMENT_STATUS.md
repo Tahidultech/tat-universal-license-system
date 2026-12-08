@@ -7,17 +7,16 @@ using Kotlin and Flutter.
 
 ## Environment inspection
 
-- Workspace was initially empty; the project is not currently a Git repository.
-- Git is installed; no repository has been initialized or published.
+- Workspace was initially empty; it is now a Git repository connected to GitHub.
 - Flutter 3.50.1 and Dart 3.14.0 are installed.
 - Java 17 and a cached Gradle 8.9 wrapper are available.
 - Node.js 26.14.0, npm 11.21.3, and Deno are installed. On this Windows setup,
   npm builds use `npm.cmd` with `C:\Program Files\nodejs` prepended to `PATH`.
-- Supabase CLI, Docker, and `psql` are unavailable; SQL validation uses a parser
-  and does not execute migrations against PostgreSQL.
-- GitHub CLI is authenticated, but no GitHub operation has been authorized.
-- No Supabase URL or keys are configured in the environment.
-- No credentials or external account access have been assumed.
+- Supabase CLI 3.5.0 runs through `npx`; it is not yet authenticated. Docker
+  and `psql` are unavailable, so pgTAP has not run.
+- GitHub CLI is authenticated with repository and workflow scopes.
+- Supabase project creation and GitHub publishing were explicitly authorized.
+- No service-role key, database password, or signing secret is stored here.
 
 ## Implementation plan and progress
 
@@ -31,7 +30,7 @@ using Kotlin and Flutter.
 | 6 | Reusable Flutter SDK | Implemented; analysis, tests, and APK build passed after key binding |
 | 7 | Integration examples and test applications | Implemented; Android sample builds |
 | 8 | Security review, tests, fixes, and documentation | Local hardening implemented and validated; live-backend checks pending |
-| 9 | GitHub preparation and deployment instructions | Prepared; not published or deployed |
+| 9 | GitHub preparation and deployment instructions | Repository published; Pages live; Supabase backend deployment pending |
 
 ## Constraints and decisions
 
@@ -39,18 +38,22 @@ using Kotlin and Flutter.
   table policies will be introduced.
 - Administrator bootstrap must be an explicit, documented database operation.
 - Private license keys and signing secrets must remain server-side.
-- Deployment and publishing will not occur without explicit authorization.
-- No Supabase project identifiers or credentials were supplied. No Supabase
-  project was linked, no migration was applied to a database, and no function
-  was deployed or integration-tested.
-- No Git repository exists in this folder. GitHub CLI authentication is
-  available, but no repository was created and no code was pushed.
+- Remote deployment and publishing require explicit authorization; the user
+  authorized the current project/repository setup and Pages deployment.
+- Supabase project `jwykqeteonzbafnrirdn` was created in the user's
+  `TAT Digital Media` organization and is healthy. It has not been linked from
+  the CLI; no migration or Edge Function has been deployed.
+- GitHub repository
+  `https://github.com/Tahidultech/tat-universal-license-system` was created,
+  made public at the user's request to enable Pages on the Free plan, and
+  pushed. No secret values were committed.
 
 ## Remaining production requirements
 
-- Configure and explicitly link a real Supabase project, install server-only
-  signing/hash secrets, bootstrap the first admin, apply migrations, and deploy
-  all Edge Functions. None of these live steps have been performed.
+- Authenticate the Supabase CLI using a user-managed access token, link the
+  verified non-production project, configure server-only signing/hash secrets,
+  bootstrap the first admin, apply migrations, and deploy all Edge Functions.
+  These backend steps have not been performed.
 - Run database-backed tests against that non-production project for OPEN,
   REQUEST, and PRIVATE flows; rate-limit concurrency; one-license/one-device;
   binding reset; administrator role denial; expiry; deactivation; and offline
@@ -65,10 +68,13 @@ using Kotlin and Flutter.
   usable only until its signed expiry (at most 72 hours and no later than
   license expiry); local clock rollback checks cannot defeat a fully controlled
   device.
-- Configure exact GitHub repository variables `SUPABASE_URL` and
-  `SUPABASE_PUBLISHABLE_KEY`, enable Pages after repository details are known,
-  and set the matching server-side CORS origin. No repository was created,
-  pushed, or published.
+- GitHub repository variables `SUPABASE_URL` and
+  `SUPABASE_PUBLISHABLE_KEY` are configured. Pages is enabled and deployed at
+  `https://tahidultech.github.io/tat-universal-license-system/`. Configure
+  server-side `CORS_ALLOWED_ORIGINS` to `https://tahidultech.github.io` after
+  authenticating the Supabase CLI.
+- The repository is public as explicitly selected by the user; its source is
+  visible to anyone. Keep private secrets out of commits and Actions variables.
 - Plan signing-key rotation/overlap, backups, alerts, and audit-log retention
   before using production data.
 
@@ -110,5 +116,9 @@ using Kotlin and Flutter.
   and all six Deno tests passed; both SQL migrations and the SQL security
   contract parsed; Kotlin `assembleDebug`, Flutter SDK/example analysis and
   tests, Flutter debug APK, and dashboard production build passed. Node.js
-  26.14.0, npm 11.21.3, and GitHub CLI authentication were confirmed. Supabase
-  CLI and Docker remain unavailable; no project or repository was linked.
+  26.14.0, npm 11.21.3, and GitHub CLI authentication were confirmed. The
+  Supabase project and public GitHub repository were subsequently created with
+  user authorization. GitHub Pages workflow run `48022042446` completed
+  successfully and the published dashboard loaded. Supabase CLI is available
+  through `npx` but still needs a user-managed access token; Docker-backed
+  pgTAP and backend live tests remain pending.
